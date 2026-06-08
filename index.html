@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trivia Bot — Keith Hayden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="https://keithhayden.net/" class="site-logo" target="_blank" rel="noopener">
+        <span class="logo-bracket">[</span>KH<span class="logo-bracket">]</span>
+      </a>
+      <nav class="site-nav">
+        <a href="https://keithhayden.net/" target="_blank" rel="noopener">keithhayden.net</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <section class="hero">
+      <p class="hero-label">// interactive</p>
+      <h1 class="hero-title">Trivia Bot</h1>
+      <p class="hero-sub">Test your knowledge. Answer fast. No hints.</p>
+    </section>
+
+    <div class="bot-container">
+
+      <div class="chat-window" id="chatWindow">
+        <div class="message bot-message" id="introMessage">
+          <span class="message-prefix">BOT &gt;</span>
+          <span class="message-text">Hello. I'm the trivia bot. Type <code>start</code> to begin, or <code>help</code> for commands.</span>
+        </div>
+      </div>
+
+      <div class="score-bar" id="scoreBar" aria-hidden="true">
+        <span class="score-label">Score</span>
+        <span class="score-value" id="scoreDisplay">0 / 0</span>
+        <div class="score-track">
+          <div class="score-fill" id="scoreFill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <form class="input-row" id="inputForm" autocomplete="off">
+        <label for="userInput" class="sr-only">Your answer</label>
+        <span class="input-prefix">&gt;&nbsp;</span>
+        <input
+          type="text"
+          id="userInput"
+          class="user-input"
+          placeholder="type here..."
+          spellcheck="false"
+          autofocus
+        />
+        <button type="submit" class="send-btn">Send</button>
+      </form>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Built by <a href="https://keithhayden.net/" target="_blank" rel="noopener">Keith Hayden</a>
+      &nbsp;·&nbsp;
+      <span class="footer-status">● online</span>
+    </p>
+  </footer>
+
+  <!-- Learn More popup -->
+  <div class="learn-popup" id="learnPopup" role="status" aria-live="polite">
+    <div class="learn-popup-inner">
+      <p class="learn-popup-text">Want to know more about Keith's work?</p>
+      <a href="https://keithhayden.net/start-here/" target="_blank" rel="noopener" class="learn-popup-btn">
+        Learn More →
+      </a>
+      <button class="learn-popup-close" id="learnClose" aria-label="Dismiss">✕</button>
+    </div>
+  </div>
+
+  <script src="bot.js"></script>
+</body>
+</html>
